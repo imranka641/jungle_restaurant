@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    /* Brand Color Tokens - Light / Jungle Sunlit Mode */
+    --color-jungle: #1E4620;
+    --color-jungle-dark: #132E17;
+    --color-jungle-light: #2D6A4F;
+    --color-neon-emerald: #10B981;
+    
+    --color-wood: #8B5A2B;
+    --color-wood-dark: #663D17;
+    --color-wood-light: #D4A373;
+    
+    --color-charcoal: #2C3E50;
+    --color-offwhite: #F4F6F6;
+    
+    --bg-page: #F4F6F6;
+    --bg-surface: #FFFFFF;
+    --bg-surface-elevated: #F8FAF9;
+    --bg-surface-subtle: #EBF2ED;
+    --text-primary: #1A2530;
+    --text-secondary: #4A5568;
+    --text-muted: #718096;
+    --border-subtle: #E2E8F0;
+    --border-card: #CBD5E1;
+  }
+
+  .dark {
+    /* Brand Color Tokens - Deep Jungle & Neon Night Mode (Default) */
+    --color-jungle: #10B981;
+    --color-jungle-dark: #0D1F12;
+    --color-jungle-light: #34D399;
+    --color-neon-emerald: #00FF87;
+    
+    --color-wood: #D4A373;
+    --color-wood-dark: #8B5A2B;
+    --color-wood-light: #E0A96D;
+    
+    --color-charcoal: #F4F6F6;
+    --color-offwhite: #0D1F12;
+    
+    --bg-page: #0B170E;
+    --bg-surface: #112417;
+    --bg-surface-elevated: #183321;
+    --bg-surface-subtle: #0E1D13;
+    --text-primary: #F4F6F6;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --border-subtle: #1E3A26;
+    --border-card: #264A30;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  html[dir="rtl"] body {
+    font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', Roboto, Tahoma, sans-serif;
+  }
+
+  h1, h2, h3, .font-heading {
+    font-family: 'Poppins', 'Montserrat', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] .font-heading {
+    font-family: 'Cairo', system-ui, sans-serif;
+    letter-spacing: normal;
+  }
+}
+
+/* Custom glow utilities */
+.neon-glow-green {
+  box-shadow: 0 0 25px -5px rgba(16, 185, 129, 0.4), 0 0 10px -2px rgba(16, 185, 129, 0.2);
+}
+
+.neon-glow-amber {
+  box-shadow: 0 0 25px -5px rgba(245, 158, 11, 0.4), 0 0 10px -2px rgba(245, 158, 11, 0.2);
+}
+
+.text-neon-green {
+  text-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
+}
+
+/* Custom smooth scroll offsets for fixed header */
+html {
+  scroll-padding-top: 5rem;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-page);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-jungle-light);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-neon-emerald);
+}
+
+
